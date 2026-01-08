@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizations - Diabetes Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="icon">🏥</div>
+                <div>
+                    <h1>Early Diagnosis Helper</h1>
+                    <p class="subtitle">Model Visualizations & Analysis</p>
+                </div>
+            </div>
+            <nav>
+                <a href="/" class="nav-link">Predict</a>
+                <a href="/gallery" class="nav-link active">Visualizations</a>
+            </nav>
+        </header>
+
+        <!-- Gallery Content -->
+        <div class="gallery-content">
+            <h2>Model Analysis & Visualizations</h2>
+            <p class="gallery-intro">Explore the comprehensive analysis of our diabetes prediction model</p>
+
+            <div class="gallery-grid">
+                <!-- ROC Curves -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="{{ url_for('static', filename='../roc_curves.png') }}" alt="ROC Curves">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>📈 ROC Curves</h3>
+                        <p>Comparison of all model performances. Best AUC: 0.83 (Gradient Boosting)</p>
+                    </div>
+                </div>
+
+                <!-- Feature Importance -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="{{ url_for('static', filename='../feature_importance.png') }}"
+                            alt="Feature Importance">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>🔑 Key Medical Factors</h3>
+                        <p>Top predictive features: Glucose (27%), BMI (16%), Diabetes Pedigree (13%)</p>
+                    </div>
+                </div>
+
+                <!-- Model Comparison -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="{{ url_for('static', filename='../model_comparison.png') }}" alt="Model Comparison">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>📊 Model Performance</h3>
+                        <p>Comparison across accuracy, precision, recall, F1-score, and ROC-AUC</p>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="{{ url_for('static', filename='../confusion_matrix.png') }}" alt="Confusion Matrix">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>🎯 Confusion Matrix</h3>
+                        <p>Prediction accuracy breakdown for the best model</p>
+                    </div>
+                </div>
+
+                <!-- Feature Distributions -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="{{ url_for('static', filename='../feature_distributions.png') }}"
+                            alt="Feature Distributions">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>📦 Feature Distributions</h3>
+                        <p>Distribution patterns across diabetic vs non-diabetic patients</p>
+                    </div>
+                </div>
+
+                <!-- Correlation Heatmap -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="{{ url_for('static', filename='../correlation_heatmap.png') }}"
+                            alt="Correlation Heatmap">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>🔥 Correlation Analysis</h3>
+                        <p>Feature correlations and their relationships</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="stats-summary">
+                <h3>Model Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">75.97%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">0.83</div>
+                        <div class="stat-label">ROC-AUC</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">768</div>
+                        <div class="stat-label">Training Samples</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Models Tested</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Early Diagnosis Helper | Powered by Gradient Boosting ML | Dataset: Pima Indians Diabetes</p>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Early Diagnosis Helper - Diabetes Risk Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="icon">🏥</div>
+                <div>
+                    <h1>Early Diagnosis Helper</h1>
+                    <p class="subtitle">AI-Powered Diabetes Risk Assessment</p>
+                </div>
+            </div>
+            <nav>
+                <a href="/" class="nav-link active">Predict</a>
+                <a href="/gallery" class="nav-link">Visualizations</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Form -->
+            <div class="form-panel">
+                <h2>Patient Information</h2>
+                <p class="form-description">Enter patient details to assess diabetes risk</p>
+                
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="pregnancies">Pregnancies</label>
+                            <input type="number" id="pregnancies" name="pregnancies" 
+                                   min="0" max="20" step="1" value="1" required>
+                            <span class="hint">Number of times pregnant</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="glucose">Glucose Level</label>
+                            <input type="number" id="glucose" name="glucose" 
+                                   min="0" max="300" step="1" value="120" required>
+                            <span class="hint">mg/dL (fasting)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bloodPressure">Blood Pressure</label>
+                            <input type="number" id="bloodPressure" name="bloodPressure" 
+                                   min="0" max="200" step="1" value="70" required>
+                            <span class="hint">mm Hg (diastolic)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skinThickness">Skin Thickness</label>
+                            <input type="number" id="skinThickness" name="skinThickness" 
+                                   min="0" max="100" step="1" value="20" required>
+                            <span class="hint">mm (triceps)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="insulin">Insulin Level</label>
+                            <input type="number" id="insulin" name="insulin" 
+                                   min="0" max="900" step="1" value="80" required>
+                            <span class="hint">mu U/ml</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bmi">BMI</label>
+                            <input type="number" id="bmi" name="bmi" 
+                                   min="0" max="70" step="0.1" value="25.0" required>
+                            <span class="hint">Body Mass Index</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="diabetesPedigree">Diabetes Pedigree</label>
+                            <input type="number" id="diabetesPedigree" name="diabetesPedigree" 
+                                   min="0" max="3" step="0.001" value="0.5" required>
+                            <span class="hint">Family history score</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" 
+                                   min="1" max="120" step="1" value="30" required>
+                            <span class="hint">Years</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">🔬</span>
+                            Analyze Risk
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="fillSampleData()">
+                            <span class="btn-icon">📝</span>
+                            Sample Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Panel - Results -->
+            <div class="results-panel" id="resultsPanel">
+                <div class="placeholder">
+                    <div class="placeholder-icon">📊</div>
+                    <h3>Ready to Predict</h3>
+                    <p>Fill in the patient information and click "Analyze Risk" to get started</p>
+                </div>
+
+                <div class="results-content" id="resultsContent" style="display: none;">
+                    <!-- Prediction Result -->
+                    <div class="result-card main-result">
+                        <h3>Prediction Result</h3>
+                        <div class="prediction-badge" id="predictionBadge"></div>
+                    </div>
+
+                    <!-- Risk Assessment -->
+                    <div class="result-card risk-card">
+                        <h3>Risk Assessment</h3>
+                        <div class="risk-level" id="riskLevel"></div>
+                        <div class="probability-bars">
+                            <div class="prob-item">
+                                <div class="prob-label">
+                                    <span>Diabetes Risk</span>
+                                    <span id="diabetesProb" class="prob-value">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill diabetes" id="diabetesBar"></div>
+                                </div>
+                            </div>
+                            <div class="prob-item">
+                                <div class="prob-label">
+                                    <span>Healthy</span>
+                                    <span id="healthyProb" class="prob-value">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill healthy" id="healthyBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendation -->
+                    <div class="result-card recommendation">
+                        <h3>Recommendation</h3>
+                        <p id="recommendationText"></p>
+                    </div>
+
+                    <!-- Feature Importance -->
+                    <div class="result-card feature-importance">
+                        <h3>Key Factors Analysis</h3>
+                        <div id="featureChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Early Diagnosis Helper | Powered by Gradient Boosting ML | Accuracy: 75.97% | ROC-AUC: 0.83</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
